@@ -232,6 +232,9 @@
   .max-w-xl {
     max-width: var(--container-xl);
   }
+  .animate-\[fade-up_0\.8s_ease-out\] {
+    animation: fade-up 0.8s ease-out;
+  }
   .flex-col {
     flex-direction: column;
   }
@@ -282,12 +285,6 @@
   }
   .px-7 {
     padding-inline: calc(var(--spacing) * 7);
-  }
-  .px-12 {
-    padding-inline: calc(var(--spacing) * 12);
-  }
-  .py-1 {
-    padding-block: var(--spacing);
   }
   .py-1\.5 {
     padding-block: calc(var(--spacing) * 1.5);
@@ -352,9 +349,6 @@
   .text-brand {
     color: var(--color-brand);
   }
-  .text-stone-50 {
-    color: var(--color-stone-50);
-  }
   .text-stone-500 {
     color: var(--color-stone-500);
   }
@@ -397,6 +391,11 @@
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-reduce\:animate-none {
+      animation: none;
+    }
+  }
   @media (width >= 48rem) {
     .md\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -422,14 +421,8 @@
     .dark\:border-stone-800 {
       border-color: var(--color-stone-800);
     }
-    .dark\:border-stone-900 {
-      border-color: var(--color-stone-900);
-    }
     .dark\:bg-brand-light {
       background-color: var(--color-brand-light);
-    }
-    .dark\:bg-stone-800 {
-      background-color: var(--color-stone-800);
     }
     .dark\:bg-stone-900 {
       background-color: var(--color-stone-900);
@@ -454,6 +447,16 @@
         color: var(--color-brand-light);
       }
     }
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 @property --tw-border-style {
